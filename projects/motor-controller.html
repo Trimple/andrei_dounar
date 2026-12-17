@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMSM motor controller with FOC · Andrei Dounar</title>
+<meta name="description" content="A 4-layer PMSM motor controller and magnetic encoder board, with field-oriented control written from scratch, from the current loop up to position control.">
+<meta property="og:title" content="PMSM motor controller with FOC written from scratch">
+<meta property="og:image" content="../img/og.jpg">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Andrei Dounar</a>
+    <nav class="site-nav">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+
+  <div class="project-head">
+    <p class="eyebrow">Own project</p>
+    <h1>PMSM motor controller with FOC written from scratch</h1>
+    <p class="lead">I designed this motor controller and its encoder board for my inverted pendulum project. The field-oriented control is my own code, from the current loop up to position control, running bare-metal on CMSIS and my own libraries with no vendor code.</p>
+    <ul class="tags"><li>KiCad</li><li>STM32G4</li><li>FOC</li><li>48 V</li><li>500 W continuous</li><li>Position control</li><li>Bare-metal C</li></ul>
+  </div>
+
+  <div class="project-hero stage viewer3d" data-model="../models/controller-3d.js" data-autoload data-orbit="-30deg 58deg 80%" data-alt="Interactive 3D model of the motor controller board, exported from KiCad">
+    <img src="../img/pmsm/controller-angle.webp" alt="3D render of the motor controller board" width="1766" height="1298">
+    <button type="button" class="viewer3d-button">Rotate in 3D</button>
+  </div>
+  <p class="viewer3d-hint">Exported from KiCad. Drag to rotate, scroll or pinch to zoom.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Board</dt><dd>4 layers, 100 × 60 mm</dd></div>
+      <div><dt>Rating</dt><dd>48 V, 500 W continuous</dd></div>
+      <div><dt>MCU</dt><dd>STM32G431</dd></div>
+      <div><dt>Control</dt><dd>FOC with cascaded current, speed and position loops</dd></div>
+      <div><dt>Position</dt><dd>MT6835 magnetic encoder on its own board, read over SPI</dd></div>
+      <div><dt>Firmware</dt><dd>Bare-metal C, CMSIS and my own libraries</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>Hardware</h2>
+      <ul>
+        <li>A DRV8320S gate driver and six 60 V MOSFETs.</li>
+        <li>Phase current measured inline on two phases by INA241 amplifiers, up to ±15 A.</li>
+        <li>A brake-resistor chopper burns off regenerated energy, with a snubber and a Schottky diode against inductive spikes.</li>
+        <li>A precision voltage reference and a temperature sensor.</li>
+        <li>UART, SPI and SWD connectors, plus limit-switch inputs.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h2>Firmware</h2>
+      <ul>
+        <li>Field-oriented control with space vector modulation and cascaded current, speed and position loops.</li>
+        <li>Motor parameter identification: resistance, inductance, torque and back-EMF constants, and friction.</li>
+        <li>Encoder alignment at start-up, and a step-response analyzer for tuning the loops.</li>
+        <li>Gravity compensation: a feedforward torque that cancels the weight of the load, so the position loop doesn't have to fight it.</li>
+        <li>Gate-driver fault handling, a watchdog and brake-resistor control.</li>
+        <li>Live tuning and logging through <a href="debug-protocol.html">my own debug protocol</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="bench">
+  <div class="wrap">
+    <h2>On the bench</h2>
+    <p class="section-intro">The assembled board on its test rig.</p>
+    <div class="gallery two-up">
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/rig.webp"><img src="../img/pmsm/rig-thumb.webp" alt="The controller board mounted on an orange 3D-printed stand beside the motor" loading="lazy"></a></div>
+        <figcaption>The test rig: the controller beside the motor in its 3D-printed housing.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/board-top.webp"><img src="../img/pmsm/board-top-thumb.webp" alt="The assembled controller board photographed from above" loading="lazy"></a></div>
+        <figcaption>The assembled board from above.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/bring-up.webp"><img src="../img/pmsm/bring-up-thumb.webp" alt="Test clips on the encoder at the back of the motor, the controller on its stand with its status LED on, the bench supply at 40 V" loading="lazy"></a></div>
+        <figcaption>Tracking down noise on the encoder with test clips, the controller running from the bench supply at 40 V.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/calibration-hd.mp4"><video src="../img/pmsm/calibration.mp4" poster="../img/pmsm/calibration-poster.webp" autoplay muted loop playsinline aria-label="The rotor during encoder calibration, then turning exactly ten revolutions"></video></a></div>
+        <figcaption>Encoder calibration, then a test of exactly ten revolutions with an early version of the position control.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Controller board</h2>
+    <p class="section-intro">Renders from the KiCad design.</p>
+    <div class="gallery two-up">
+      <figure>
+        <div class="frame stage pad"><a href="../img/pmsm/controller-top.webp"><img src="../img/pmsm/controller-top-thumb.webp" alt="Top view render of the controller board" loading="lazy"></a></div>
+        <figcaption>From above, the microcontroller and its connectors are on the left and the power stage is on the right.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage pad"><a href="../img/pmsm/controller-power-stage.webp"><img src="../img/pmsm/controller-power-stage-thumb.webp" alt="Close-up render of the power stage" loading="lazy"></a></div>
+        <figcaption>The power stage, with the six MOSFETs beside the motor terminals.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/controller-mcu.webp"><img src="../img/pmsm/controller-mcu-thumb.webp" alt="Close-up render of the MCU area and signal connectors" loading="lazy"></a></div>
+        <figcaption>Signal side: the STM32G431, with encoder and UART connectors.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/controller-layout.webp"><img src="../img/pmsm/controller-layout-thumb.webp" alt="PCB layout with top copper in red and bottom copper in blue" loading="lazy"></a></div>
+        <figcaption>Top copper in red, bottom copper in blue. The two inner layers are ground planes.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="first-build">
+  <div class="wrap">
+    <h2>First build</h2>
+    <p class="section-intro">From bare boards and the solder-paste stencil to the first assembled board.</p>
+    <div class="gallery two-up">
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/first-build/bare-boards.webp"><img src="../img/pmsm/first-build/bare-boards-thumb.webp" alt="Bare black controller boards on a mat" loading="lazy"></a></div>
+        <figcaption>Bare boards from the first order.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/first-build/stencil.webp"><img src="../img/pmsm/first-build/stencil-thumb.webp" alt="The steel solder-paste stencil for the controller board" loading="lazy"></a></div>
+        <figcaption>The solder-paste stencil.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/first-build/holder.webp"><img src="../img/pmsm/first-build/holder-thumb.webp" alt="A bare board seated in a black 3D-printed holder" loading="lazy"></a></div>
+        <figcaption>A bare board in a 3D-printed holder.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/first-build/assembled.webp"><img src="../img/pmsm/first-build/assembled-thumb.webp" alt="The first assembled controller board" loading="lazy"></a></div>
+        <figcaption>The first board, assembled.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="encoder">
+  <div class="wrap">
+    <h2>Encoder board</h2>
+    <p class="section-intro">A 30 × 27 mm board for the MT6835 magnetic encoder, mounted on the motor. The SPI lines have TVS protection and series resistors.</p>
+    <div class="gallery">
+      <figure>
+        <div class="frame stage pad"><a href="../img/pmsm/encoder-angle.webp"><img src="../img/pmsm/encoder-angle-thumb.webp" alt="Angled render of the encoder board" loading="lazy"></a></div>
+        <figcaption>The encoder board.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage pad"><a href="../img/pmsm/encoder-top.webp"><img src="../img/pmsm/encoder-top-thumb.webp" alt="Top view render of the encoder board" loading="lazy"></a></div>
+        <figcaption>The MT6835 sits in the centre of the board, right over the magnet on the motor shaft.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="../img/pmsm/first-build/encoders.webp"><img src="../img/pmsm/first-build/encoders-thumb.webp" alt="Four assembled encoder boards on a mat" loading="lazy"></a></div>
+        <figcaption>Assembled encoder boards.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Andrei Dounar · <a href="../index.html">Home</a></div>
+</footer>
+
+<script src="../js/gallery.js"></script>
+<script src="../js/viewer3d.js"></script>
+</body>
+</html>

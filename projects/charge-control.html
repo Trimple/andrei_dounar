@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascaded charge control for a supercapacitor bank · Andrei Dounar</title>
+<meta name="description" content="The cascaded controller I designed to charge a spot welder's supercapacitor bank without overshoot: a proportional voltage loop over two PI current loops, with a bumpless hand-over between the current limits.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Andrei Dounar</a>
+    <nav class="site-nav">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#experience">← Experience</a></p>
+  <div class="project-head">
+    <p class="eyebrow">Client work under NDA · May – Dec 2026</p>
+    <h1>Cascaded charge control for a supercapacitor bank</h1>
+    <p class="lead">The control system I designed for a spot welder's supercapacitor charger. It charges the bank as fast as the supply and the converter allow, without overshoot, and holds the target within a few millivolts.</p>
+    <ul class="tags"><li>Cascaded control</li><li>PI control</li><li>Bumpless transfer</li><li>Anti-windup</li><li>DC-DC converter</li><li>Supercapacitors</li></ul>
+  </div>
+
+  <figure class="diagram-figure">
+    <div class="diagram">
+      <svg viewBox="0 0 1200 380" role="img" aria-label="Block diagram: a ramped voltage target and the bank voltage feed a proportional voltage loop; its limited output is the charge-current request for a PI charge-current loop; a PI input-current loop works against an input-current limit; the smaller of the two commands drives the DC-DC charger between the supply and the capacitor bank; bank voltage, charge current and input current are fed back.">
+        <defs>
+          <marker id="cc-a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+          <marker id="cc-f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a8c82"/></marker>
+          <marker id="cc-p" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9a9a9a"/></marker>
+        </defs>
+
+        <!-- outer loop and charge-current loop -->
+        <text x="10" y="100" class="lbl">Setpoint</text>
+        <line x1="10" y1="110" x2="70" y2="110" class="sig" marker-end="url(#cc-a)"/>
+        <rect x="70" y="88" width="80" height="44" rx="6" class="blk"/>
+        <text x="110" y="115" text-anchor="middle">Ramp</text>
+        <line x1="150" y1="110" x2="185" y2="110" class="sig" marker-end="url(#cc-a)"/>
+        <circle cx="200" cy="110" r="15" class="sum"/>
+        <text x="176" y="102" class="sign">+</text>
+        <text x="209" y="90" class="sign">−</text>
+        <line x1="215" y1="110" x2="245" y2="110" class="sig" marker-end="url(#cc-a)"/>
+        <rect x="245" y="82" width="120" height="56" rx="6" class="blk"/>
+        <text x="305" y="105" text-anchor="middle">Voltage loop</text>
+        <text x="305" y="126" text-anchor="middle">P</text>
+        <line x1="365" y1="110" x2="395" y2="110" class="sig" marker-end="url(#cc-a)"/>
+        <rect x="395" y="82" width="90" height="56" rx="6" class="blk"/>
+        <text x="440" y="105" text-anchor="middle">Limit</text>
+        <text x="440" y="126" text-anchor="middle">0 … Imax</text>
+        <line x1="485" y1="110" x2="605" y2="110" class="sig" marker-end="url(#cc-a)"/>
+        <text x="545" y="101" text-anchor="middle" class="lbl">current request</text>
+        <circle cx="620" cy="110" r="15" class="sum"/>
+        <text x="596" y="102" class="sign">+</text>
+        <text x="629" y="90" class="sign">−</text>
+        <line x1="635" y1="110" x2="665" y2="110" class="sig" marker-end="url(#cc-a)"/>
+        <rect x="665" y="82" width="160" height="56" rx="6" class="blk"/>
+        <text x="745" y="105" text-anchor="middle">Charge-current loop</text>
+        <text x="745" y="126" text-anchor="middle">PI</text>
+        <polyline points="825,110 860,110 860,150 890,150" class="sig" marker-end="url(#cc-a)"/>
+
+        <!-- input-current loop -->
+        <text x="450" y="220" class="lbl">Input-current limit</text>
+        <line x1="450" y1="230" x2="605" y2="230" class="sig" marker-end="url(#cc-a)"/>
+        <circle cx="620" cy="230" r="15" class="sum"/>
+        <text x="596" y="222" class="sign">+</text>
+        <text x="629" y="264" class="sign">−</text>
+        <line x1="635" y1="230" x2="665" y2="230" class="sig" marker-end="url(#cc-a)"/>
+        <rect x="665" y="202" width="160" height="56" rx="6" class="blk"/>
+        <text x="745" y="225" text-anchor="middle">Input-current loop</text>
+        <text x="745" y="246" text-anchor="middle">PI</text>
+        <polyline points="825,230 860,230 860,180 890,180" class="sig" marker-end="url(#cc-a)"/>
+
+        <!-- the smaller command wins -->
+        <rect x="890" y="135" width="60" height="60" rx="6" class="blk"/>
+        <text x="920" y="170" text-anchor="middle">MIN</text>
+        <line x1="920" y1="195" x2="920" y2="305" class="sig" marker-end="url(#cc-a)"/>
+        <text x="928" y="262" class="lbl">command</text>
+
+        <!-- plant: supply, charger, bank -->
+        <rect x="660" y="305" width="120" height="50" rx="6" class="plant"/>
+        <text x="720" y="335" text-anchor="middle">Supply</text>
+        <line x1="780" y1="330" x2="860" y2="330" class="pwr" marker-end="url(#cc-p)"/>
+        <rect x="860" y="305" width="120" height="50" rx="6" class="plant"/>
+        <text x="920" y="335" text-anchor="middle">DC-DC charger</text>
+        <line x1="980" y1="330" x2="1060" y2="330" class="pwr" marker-end="url(#cc-p)"/>
+        <rect x="1060" y="305" width="120" height="50" rx="6" class="plant"/>
+        <text x="1120" y="335" text-anchor="middle">Capacitor bank</text>
+
+        <!-- measurements fed back -->
+        <polyline points="1120,305 1120,40 200,40 200,95" class="fb" marker-end="url(#cc-f)"/>
+        <text x="660" y="33" text-anchor="middle" class="lbl">bank voltage</text>
+        <circle cx="1020" cy="330" r="4.5" fill="#2a8c82"/>
+        <polyline points="1020,330 1020,62 620,62 620,95" class="fb" marker-end="url(#cc-f)"/>
+        <text x="820" y="55" text-anchor="middle" class="lbl">charge current</text>
+        <circle cx="820" cy="330" r="4.5" fill="#2a8c82"/>
+        <polyline points="820,330 820,290 620,290 620,245" class="fb" marker-end="url(#cc-f)"/>
+        <text x="720" y="283" text-anchor="middle" class="lbl">input current</text>
+      </svg>
+    </div>
+    <figcaption>Thick grey: the power path. Green: measurements fed back.</figcaption>
+  </figure>
+</div>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>How it works</h2>
+      <p>A proportional outer loop turns the error to a ramped voltage target into a charge-current request. Two fast inner PI loops, one regulating the charge current and one capping the current drawn from the supply, each compute a command for the DC-DC charger.</p>
+      <p>The smaller of the two commands drives the charger. The loop that isn't in control tracks the applied command, so the hand-over between the two limits is bumpless.</p>
+    </div>
+    <div class="prose">
+      <h2>No windup, no overshoot</h2>
+      <p>The outer loop has no integrator, so nothing winds up when the converter saturates or the supply sags. The bank reaches its target without overshoot and holds it within a few millivolts.</p>
+      <p>The outer loop is slow and follows the bank voltage. The inner loops are fast and run on every current sample.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>One full charge</h2>
+    <p class="section-intro">Logged on the real hardware with my <a href="debug-protocol.html">debug protocol</a>.</p>
+    <div class="gallery single narrow">
+      <figure>
+        <div class="frame plot"><a href="../img/debug/charge-full.webp"><img src="../img/debug/charge-full.webp" alt="Plot of one full charge: bank voltage and target, supply voltage, charge and supply currents, and the output of each control loop next to the applied command" width="1400" height="1913" loading="lazy"></a></div>
+        <figcaption>From the top: the bank voltage and its ramped target, the supply voltage, the charge and supply currents, then each loop's command next to the one actually applied (out_sel). The limits hand over without bumps, and the bank reaches its target without overshoot. The axis values are hidden because the product is under NDA.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Andrei Dounar · <a href="../index.html">Home</a></div>
+</footer>
+
+<script src="../js/gallery.js"></script>
+</body>
+</html>

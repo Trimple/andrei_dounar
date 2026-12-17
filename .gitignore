@@ -1,0 +1,7 @@
+# Full-size photos and videos stay local; the site uses the resized copies in img/
+originals/
+# Incoming material to sort; some of it is under NDA and must never be published
+_to_sort/
+# Notes and settings for Claude Code stay local
+CLAUDE.md
+.claude/

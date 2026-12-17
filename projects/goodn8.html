@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodn8 medical bed controller · Andrei Dounar</title>
+<meta name="description" content="Freelance work for DaThera's Goodn8 medical back-pain bed: two versions of a new STM32G4 controller, and a rewrite of about 95% of the firmware of its off-the-shelf controller, from SPL to CMSIS. The bed passed its medical trials.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Andrei Dounar</a>
+    <nav class="site-nav">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+  <div class="project-head">
+    <p class="eyebrow">Earlier work · freelance for DaThera · Dec 2020 – Jul 2021</p>
+    <h1>Goodn8 medical bed controller</h1>
+    <p class="lead">Freelance work for DaThera on Goodn8, a medical back-pain bed. I designed two versions of a new controller for the bed. I also rewrote most of the firmware of the off-the-shelf controller the bed used, ahead of its medical trials, which the bed passed.</p>
+    <ul class="tags"><li>Medical device</li><li>STM32G4</li><li>Stepper motor control</li><li>CMSIS</li><li>IoT</li></ul>
+  </div>
+  <div class="project-hero stage cover"><img src="../img/goodn8/control-board.webp" alt="The second version of the new controller, with its encoder board behind it" style="object-position: 50% 75%"></div>
+</div>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>The new controller</h2>
+      <ul>
+        <li>Both versions are 4-layer boards with an STM32G4, a Trinamic TMC5130 stepper driver, a buck converter and an encoder interface.</li>
+        <li>The first version mounts on the back of a NEMA 17 stepper motor. Fitting everything into that footprint made the layout very dense and the assembly complicated.</li>
+        <li>The second version splits the design into a simple magnetic encoder board and a separate one-sided controller board, which is more robust, cheaper and easier to manufacture.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h2>The off-the-shelf controller</h2>
+      <ul>
+        <li>Rewrote about 95% of its firmware, moving it from ST's SPL to CMSIS.</li>
+        <li>The beds went through the medical trials with no recorded bugs or malfunctions.</li>
+        <li>Integrated a Particle Boron board for basic IoT features.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>First version</h2>
+    <div class="gallery">
+      <figure><div class="frame stage cover"><a href="../img/goodn8/v1-on-motor.webp"><img src="../img/goodn8/v1-on-motor-thumb.webp" alt="The green first-version board mounted on the back of a stepper motor" loading="lazy"></a></div><figcaption>Mounted on the back of a NEMA 17 stepper motor.</figcaption></figure>
+      <figure><div class="frame stage cover"><a href="../img/goodn8/v1-on-motor-close.webp"><img src="../img/goodn8/v1-on-motor-close-thumb.webp" alt="A closer view of the first-version board on the motor" loading="lazy"></a></div><figcaption>A closer view of the board on the motor.</figcaption></figure>
+      <figure><div class="frame stage cover"><a href="../img/goodn8/v1-board.webp"><img src="../img/goodn8/v1-board-thumb.webp" alt="The first-version board on its own" loading="lazy"></a></div><figcaption>The board on its own.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Second version</h2>
+    <div class="gallery">
+      <figure><div class="frame stage cover"><a href="../img/goodn8/v2-board.webp"><img src="../img/goodn8/v2-board-thumb.webp" alt="The second-version controller board" loading="lazy"></a></div><figcaption>The controller board, with its power, motor control and cloud sections.</figcaption></figure>
+      <figure><div class="frame stage cover"><a href="../img/goodn8/encoder-front.webp"><img src="../img/goodn8/encoder-front-thumb.webp" alt="The second-version encoder board, with the Goodn8 logo" loading="lazy"></a></div><figcaption>The magnetic encoder board.</figcaption></figure>
+      <figure><div class="frame stage cover"><a href="../img/goodn8/encoder-back.webp"><img src="../img/goodn8/encoder-back-thumb.webp" alt="The other side of the encoder board" loading="lazy"></a></div><figcaption>The other side of the encoder board.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Andrei Dounar · <a href="../index.html">Home</a></div>
+</footer>
+
+<script src="../js/gallery.js"></script>
+</body>
+</html>

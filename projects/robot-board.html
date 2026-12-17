@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot control board and remotes · Andrei Dounar</title>
+<meta name="description" content="A 4-layer STM32G4 board that drives two DC motors at up to 100 W each, with radio, IMU and CAN, and matching STM32G0 remote controllers.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Andrei Dounar</a>
+    <nav class="site-nav">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+  <div class="project-head">
+    <p class="eyebrow">Earlier work · R&amp;D engineer at BSUIR</p>
+    <h1>Robot control board and remote controllers</h1>
+    <p class="lead">A 4-layer board that drives the two DC motors of a mobile robot, and the handheld remotes that control it. The <a href="balancing-robot.html">balancing robot</a> uses two of these boards.</p>
+    <ul class="tags"><li>Fusion 360 Electronics</li><li>4-layer PCB</li><li>STM32G4</li><li>STM32G0</li><li>Motor drivers</li><li>Radio</li></ul>
+  </div>
+  <div class="project-hero stage cover"><img src="../img/robot-board/batch.webp" alt="A batch of the robot control boards on a desk"></div>
+</div>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>Control board</h2>
+      <ul>
+        <li>STM32G4 with two DRV8701 DC motor drivers, up to 100 W per motor.</li>
+        <li>INA240 current sensing on both motors.</li>
+        <li>NRF24L01+ radio, 6-axis IMU, UART and CAN.</li>
+        <li>On-board buck converter, powered from Li-ion packs of up to 6S.</li>
+      </ul>
+      <p><a class="btn" href="https://a360.co/2ZE9QxZ" target="_blank" rel="noopener">Open the board's 3D model ↗</a></p>
+    </div>
+    <div class="prose" id="remotes">
+      <h2>Remote controllers</h2>
+      <ul>
+        <li>The circuit board is also the remote's top cover, so its top side shows no traces, only the controls and the graphics. All the routing had to fit on the bottom layer and the small areas hidden under components on top.</li>
+        <li>2-layer board with an STM32G0 and the same NRF24L01+ radio, Li-ion protection and charging, and an LDO supply.</li>
+        <li>Used to control our robots, including the <a href="balancing-robot.html">balancing robot</a>.</li>
+      </ul>
+      <p><a class="btn" href="https://a360.co/3nL2CS4" target="_blank" rel="noopener">Open the remote's 3D model ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Photos</h2>
+    <div class="gallery two-up">
+      <figure><div class="frame stage cover"><a href="../img/robot-board/board-top.webp"><img src="../img/robot-board/board-top-thumb.webp" alt="Top side of the robot control board" loading="lazy"></a></div><figcaption>Control board, top side.</figcaption></figure>
+      <figure><div class="frame stage cover"><a href="../img/robot-board/board-bottom.webp"><img src="../img/robot-board/board-bottom-thumb.webp" alt="Bottom side of the robot control board" loading="lazy"></a></div><figcaption>Control board, bottom side.</figcaption></figure>
+      <figure><div class="frame stage cover"><a href="../img/robot-board/remotes.webp"><img src="../img/robot-board/remotes-thumb.webp" alt="Two of the new remote controllers" loading="lazy"></a></div><figcaption>The new remotes: the circuit board is also the top cover.</figcaption></figure>
+      <figure><div class="frame stage cover"><a href="../img/robot-board/remote-case.webp"><img src="../img/robot-board/remote-case-thumb.webp" alt="The old remote in its case, above the new remote" loading="lazy"></a></div><figcaption>The old remote, top, in a separate case, and the new one, bottom, where the board itself is the top cover.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Andrei Dounar · <a href="../index.html">Home</a></div>
+</footer>
+
+<script src="../js/gallery.js"></script>
+</body>
+</html>

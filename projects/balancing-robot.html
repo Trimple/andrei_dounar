@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidirectional balancing robot · Andrei Dounar</title>
+<meta name="description" content="A four-wheeled robot that balances on either axis, drives like a car and climbs a wall to switch modes. Mechanics, electronics, firmware and control system, all designed by me.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Andrei Dounar</a>
+    <nav class="site-nav">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+  <div class="project-head">
+    <p class="eyebrow">Earlier work · R&amp;D engineer at BSUIR</p>
+    <h1>Bidirectional balancing robot</h1>
+    <p class="lead">A robot with four wheels on two axes. It balances on either axis, drives like a four-wheeled car, and climbs a wall to switch between the modes. I designed all of it myself: the mechanics, the electronics, the firmware and the control system.</p>
+    <ul class="tags"><li>Control systems</li><li>STM32</li><li>CMSIS</li><li>Fusion 360</li><li>Mechanical design</li></ul>
+  </div>
+  <div class="project-hero stage cover"><video src="../img/balancing-robot/demo.mp4" poster="../img/balancing-robot/demo-poster.webp" autoplay muted loop playsinline aria-label="The robot driving on four wheels, then standing up and balancing on one pair"></video></div>
+  <p class="media-note">The whole robot cost about $200. The motors were weak and the plastic wheels slipped on this floor, so I pressed it against the wall to give it grip.</p>
+</div>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>How it's built</h2>
+      <ul>
+        <li><strong>Mechanics:</strong> designed in Fusion 360.</li>
+        <li><strong>Electronics:</strong> designed in Fusion 360 Electronics. Two of my <a href="robot-board.html">robot control boards</a> drive the wheels, one for each wheel pair.</li>
+        <li><strong>Firmware:</strong> bare-metal C on STM32 with CMSIS, working directly with the hardware registers: reading the IMU, driving the motors and talking to the remote over radio.</li>
+        <li><strong>Control system:</strong> a hybrid state machine switches between four controller configurations depending on the robot's orientation. The two boards run fully independently of each other and still keep the robot controlled and balanced in any orientation.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h2>3D model</h2>
+      <p>The full mechanical design, in Fusion 360's web viewer. You can rotate it and zoom in, right in the browser.</p>
+      <p><a class="btn" href="https://a360.co/2Xb8IAe" target="_blank" rel="noopener">Open the 3D model ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Photos</h2>
+    <div class="gallery two-up">
+      <figure><div class="frame stage cover"><a href="../img/balancing-robot/balancing.webp"><img src="../img/balancing-robot/balancing-thumb.webp" alt="The robot balancing on one pair of wheels" loading="lazy"></a></div><figcaption>Balancing on one pair of wheels.</figcaption></figure>
+      <figure><div class="frame stage cover"><a href="../img/balancing-robot/car-mode.webp"><img src="../img/balancing-robot/car-mode-thumb.webp" alt="The robot standing on all four wheels" loading="lazy"></a></div><figcaption>Car mode, on all four wheels.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Andrei Dounar · <a href="../index.html">Home</a></div>
+</footer>
+
+<script src="../js/gallery.js"></script>
+</body>
+</html>

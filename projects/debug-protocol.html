@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded debug protocol · Andrei Dounar</title>
+<meta name="description" content="A fast, hardware-independent protocol for watching and tuning embedded firmware while it runs, with a Python host library.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Andrei Dounar</a>
+    <nav class="site-nav">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#work">Projects</a>
+      <a href="../index.html#lab">Lab</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">← All projects</a></p>
+  <div class="project-head">
+    <p class="eyebrow">Own project</p>
+    <h1>Embedded debug protocol</h1>
+    <p class="lead">A lightweight binary protocol for watching and tuning firmware while it runs. The device side is hardware-independent C, the PC side a Python library. I use it in all my projects, and a client licensed it.</p>
+    <ul class="tags"><li>Real-time</li><li>C</li><li>Python</li><li>UART</li><li>Protocol design</li></ul>
+  </div>
+  <div class="gallery single">
+    <figure>
+      <div class="frame plot"><a href="../img/debug/charge-full.webp"><img src="../img/debug/charge-top.webp" alt="Plot of streamed data during a full charge of a supercapacitor bank: bank voltage and its target, supply voltage, charge and supply currents" width="1400" height="931"></a></div>
+      <figcaption>One full charge of a supercapacitor bank, streamed live with the protocol, saved to CSV and plotted: the bank voltage and its ramped target, the supply voltage, and the charge and supply currents as the charger hands over between its limits. The axis values are hidden because the product is under NDA. Open it for the full plot with the outputs of all three control loops.</figcaption>
+    </figure>
+  </div>
+  <p class="media-note">The controller behind this plot has its own page: <a href="charge-control.html">cascaded charge control</a>.</p>
+</div>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>What it's for</h2>
+      <ul>
+        <li><strong>Live streaming.</strong> Stream any set of signals to the PC in real time, to tune control loops and calibrate filters on the running system. Every frame is numbered, so dropped frames show up.</li>
+        <li><strong>Logging around a trigger.</strong> When a value crosses a threshold, the firmware keeps the chosen signals from before and after that moment, and the PC downloads them afterwards. It's made for rare events you can't watch live.</li>
+        <li><strong>Control at runtime.</strong> Any number of firmware variables become parameters the PC can read and change, with ranges checked on the device and several values applied at the same instant. Requests run functions on the device, so the protocol doubles as a control interface for the whole application.</li>
+        <li><strong>Error log.</strong> All errors are logged from startup, and the log can be read through the protocol.</li>
+        <li><strong>CRC when you need it.</strong> Switch the CRC-8 off for maximum throughput, or on when corrupted data must never pass unnoticed.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h2>How it's built</h2>
+      <ul>
+        <li><strong>Self-describing.</strong> The PC discovers everything the firmware exposes, with names, types and ranges, so the same tools work with any project.</li>
+        <li><strong>Hardware-independent.</strong> To integrate it, you provide one function that sends bytes and call three of the protocol's functions.</li>
+        <li><strong>Set up per project.</strong> Each feature is switched on and sized at build time.</li>
+        <li><strong>Python on the PC.</strong> A host library and tools that save streams straight to CSV, which is how the plot above was made.</li>
+      </ul>
+      <h2>Why I built it</h2>
+      <p>Complex control systems, and many other applications, can't be debugged by stepping through the code. Stop a <a href="balancing-robot.html">balancing robot</a> at a breakpoint and it falls over. Stop a <a href="charge-control.html">supercapacitor charger</a> at one and the converter keeps pushing current into the bank, which can destroy the supercapacitors. Projects like these have to be debugged and measured while the application keeps running, and that's what this protocol is for.</p>
+      <p>It's how I tune and test the <a href="motor-controller.html">motor controller</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Andrei Dounar · <a href="../index.html">Home</a></div>
+</footer>
+
+<script src="../js/gallery.js"></script>
+</body>
+</html>

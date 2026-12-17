@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrei Dounar · Electronics, Embedded & Control Systems Engineer</title>
+<meta name="description" content="Electronics, embedded and control systems engineer in Warsaw. I design PCBs, bare-metal STM32 firmware and control systems, test them in my own lab and take hardware from prototype to small-batch production.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrei Dounar · Electronics, Embedded & Control Systems Engineer">
+<meta property="og:description" content="Electronics, embedded firmware and control systems, from schematic to small-batch production.">
+<!-- TODO: make og:image (here and on project pages) an absolute URL once the site's address is known; LinkedIn previews need it -->
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Andrei Dounar</a>
+    <nav class="site-nav">
+      <a href="#experience">Experience</a>
+      <a href="#work">Projects</a>
+      <a href="#lab">Lab</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="byline">
+        <img src="img/me.webp" alt="Andrei Dounar" width="64" height="64">
+        <div><strong>Andrei Dounar</strong><span class="eyebrow">Electronics, embedded &amp; control systems engineer</span><p class="print-only print-contact"><a href="mailto:contact.andrei.dounar@gmail.com">contact.andrei.dounar@gmail.com</a> · Warsaw · remote</p></div>
+      </div>
+      <h1>From schematic to small-batch production.</h1>
+      <p class="lead">I design hardware and embedded firmware end to end: the PCB, the firmware and the control system. I also organise and support manufacturing, and test everything in my own lab. If you only need one part, such as the board or the firmware, I can take on just that.</p>
+      <span class="status">Available now · remote · contract or fixed-price</span>
+      <div class="actions">
+        <a class="btn primary" href="mailto:contact.andrei.dounar@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-media stage viewer3d" data-model="models/controller-3d.js" data-orbit="-30deg 58deg 76%" data-alt="Interactive 3D model of my motor controller board">
+        <img src="img/pmsm/controller-angle.webp" alt="3D render of my PMSM motor controller board" width="1766" height="1298">
+        <button type="button" class="viewer3d-button">Rotate in 3D</button>
+      </div>
+      <ul class="tags hero-tags"><li>48 V</li><li>500 W continuous</li><li>PMSM</li><li>FOC</li><li>Position control</li><li>4-layer PCB</li><li>Hardware and firmware from scratch</li></ul>
+      <a class="btn" href="projects/motor-controller.html">See the motor controller</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Experience</p>
+      <h2 class="spaced">About 10 years in engineering</h2>
+      <ol class="timeline">
+        <li><strong>Supercapacitor spot welder</strong><span class="when">Freelance, client under NDA · May – Dec 2026</span><span>Firmware and control systems for a spot welder powered by a supercapacitor bank: cascaded control of the buck converter that charges the bank within supply-current, charge-current and voltage limits, control of the weld pulse, an LVGL user interface and a custom IAP bootloader. I also reworked and optimised its electronics. A few dozen units were built. <a class="no-print" href="projects/charge-control.html">How the charge control works →</a></span></li>
+        <li><strong>Direct-drive sim racing wheelbases</strong><span class="when">Freelance, client under NDA · Jul 2023 – Feb 2026</span><span>Power electronics and firmware for a sim racing company's direct-drive wheelbases, including the FOC current control with feedforward that produces the force feedback. The wheelbases passed EMC testing and CE certification and went into production in the thousands.</span></li>
+        <li><strong>Softarex</strong><span class="when">Robotics engineer, full-time · Oct 2022 – Jul 2023</span><span>Mechanical design and robot software, plus embedded and electrical work.</span></li>
+        <li><strong>BSUIR</strong><span class="when">R&amp;D engineer, full-time · Sep 2019 – Sep 2022</span><span>Engineering projects for the university and my own research, with my own lab and a small team: <a href="projects/teaching-stands.html">teaching stands</a>, <a href="projects/balancing-robot.html">robots</a> and <a href="projects/robot-board.html">motor-control boards</a>.</span></li>
+        <li><strong>DaThera (Goodn8)</strong><span class="when">Freelance · Dec 2020 – Jul 2021</span><span>Two versions of a <a href="projects/goodn8.html">new controller for a medical back-pain bed</a>, and a rewrite of the firmware of its off-the-shelf controller for medical trials, which the bed passed.</span></li>
+        <li><strong>ANEM</strong><span class="when">R&amp;D engineer · Dec 2016 – Jul 2018</span><span>Project manager and engineer in a small team building a custom milling machine for wind generators: research, planning, component selection and embedded firmware.</span></li>
+      </ol>
+      <p class="fineprint">Client names are under NDA.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Skills</p>
+      <h2 class="spaced">What I work with</h2>
+      <dl class="skills">
+        <dt>Embedded</dt><dd>STM32 (G4, G5, G0, F4, C5, H5), ESP32, embedded C and C++, bare metal with CMSIS, STM32 HAL, FreeRTOS, task scheduling without an RTOS, IAP bootloaders, LVGL, optimisation and profiling</dd>
+        <dt>Peripherals</dt><dd>SPI, I2C, UART, CAN and CAN FD, USB (TinyUSB), I2S, DMA, ADC, timers and PWM, flash, watchdog</dd>
+        <dt>Electronics</dt><dd>Schematics and multilayer PCB layout in KiCad and Fusion 360 Electronics, component libraries, digital design (MCUs, memory, interfaces), power stages, gate drivers and current sensing, LTspice simulation</dd>
+        <dt>Motor control</dt><dd>FOC for PMSM motors written from scratch, without vendor motor-control libraries; encoders; current, speed and position loops; feedforward and gravity compensation; stepper and DC drives</dd>
+        <dt>Control systems</dt><dd>Modelling from first principles, model identification, PID and cascaded control loops, MATLAB and Simulink</dd>
+        <dt>Software</dt><dd>C, C++, Python, CMake, Git, Linux, OpenGL, Dear ImGui, LLM tooling</dd>
+        <dt>Mechanical</dt><dd>Parts and enclosures in Fusion 360 for 3D printing, CNC milling, laser cutting and sheet metal, with drawings for manufacturing</dd>
+        <dt>Production</dt><dd>From prototype to production runs of thousands of units, with contacts in China who help find manufacturers and set up production</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow">Own projects</p>
+    <h2 class="spaced">What I've built</h2>
+
+    <div class="cards">
+      <a class="card featured" href="projects/motor-controller.html">
+        <div class="media stage cover">
+          <img src="img/pmsm/rig-card.webp" alt="The assembled controller board on its test rig beside the motor" loading="lazy">
+        </div>
+        <div class="body">
+          <h3>PMSM motor controller with FOC written from scratch</h3>
+          <p>I designed this 4-layer, 48 V motor controller, rated for 500 W continuous, and its magnetic encoder board in KiCad. The field-oriented control is my own code, from the current loop up to position control, with no vendor libraries.</p>
+          <ul class="tags"><li>KiCad</li><li>STM32G4</li><li>FOC</li><li>48 V</li><li>500 W continuous</li><li>Bare-metal C</li></ul>
+          <p class="more">3D model, photos and details →</p>
+        </div>
+      </a>
+
+      <a class="card featured reverse" href="projects/debug-protocol.html">
+        <div class="media stage pad">
+          <img src="img/debug/charge-top-thumb.webp" alt="Plot of data streamed with the protocol during a full charge of a supercapacitor bank: bank voltage and target, supply voltage, charge and supply currents" loading="lazy">
+        </div>
+        <div class="body">
+          <h3>Embedded debug protocol</h3>
+          <p>A lightweight, hardware-independent protocol for watching and tuning firmware while it runs: live data streaming, logging around a trigger, and parameters and commands you can change at runtime. I use it in all my projects, and a client licensed it.</p>
+          <ul class="tags"><li>Real-time</li><li>C</li><li>Python</li><li>UART</li><li>Protocol design</li></ul>
+          <p class="more">How it works →</p>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <p class="eyebrow">Lab & production</p>
+    <h2>Tested on my own bench, made in batches</h2>
+    <p class="section-intro">Working remotely doesn't mean your boards wait for someone else's lab. I bring them up and test them here, and I can take a finished design into production.</p>
+    <div class="lab">
+      <div>
+        <h3>My lab</h3>
+        <ul>
+          <li>Four workbenches and a full soldering setup</li>
+          <li>Oscilloscope with current probes, and a signal generator</li>
+          <li>Two logic analyzers</li>
+          <li>DC electronic load and three bench power supplies</li>
+          <li>Bench multimeter and a temperature logger</li>
+          <li>Thermal camera</li>
+          <li>3D printer, and fasteners, mechanical parts and tools on hand for prototyping</li>
+          <li class="no-print">My own hardware-independent debug protocol, to watch and tune firmware while it runs</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Manufacturing</h3>
+        <ul>
+          <li>I've taken devices from prototype to production runs of thousands of units.</li>
+          <li>My contacts in China help find manufacturers for the electronics and mechanical parts and set up production, from prototypes to small series.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gallery lab-gallery">
+      <figure>
+        <div class="frame stage cover"><a href="img/lab/lab-bench.webp"><img src="img/lab/lab-bench-thumb.webp" alt="My main bench: two bench supplies, an oscilloscope and a bench multimeter, with test code on the monitor and a datasheet on the laptop" loading="lazy"></a></div>
+        <figcaption>The main bench, bringing up the first controller board.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="img/lab/lab-debug.webp"><img src="img/lab/lab-debug-thumb.webp" alt="Debugging one of my boards: a current clamp, scope probes and a logic analyzer on the bench, the board's layout on the monitor" loading="lazy"></a></div>
+        <figcaption>Debugging one of my boards with a current clamp, scope probes and a logic analyzer.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame stage cover"><a href="img/lab/lab-tour-hd.mp4"><video src="img/lab/lab-tour.mp4" poster="img/lab/lab-tour-poster.webp" autoplay muted loop playsinline aria-label="The soldering desk with soldering and hot-air stations and a fume extractor, then the ESD bench with an oscilloscope, a multimeter and a supply"></video></a></div>
+        <figcaption>The soldering desk and the ESD bench.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="earlier">
+  <div class="wrap">
+    <p class="eyebrow">Earlier work</p>
+    <h2>Earlier projects</h2>
+    <p class="section-intro">Projects from my three years as an R&amp;D engineer at BSUIR, and freelance work for DaThera.</p>
+    <div class="cards small">
+      <a class="card" href="projects/balancing-robot.html">
+        <div class="media stage cover"><img src="img/balancing-robot/balancing-thumb.webp" alt="The balancing robot standing on one pair of wheels" loading="lazy"></div>
+        <div class="body">
+          <h3>Bidirectional balancing robot</h3>
+          <p>Balances on either axis, drives like a car, and climbs a wall to switch modes. I designed all of it myself: mechanics, electronics, firmware and control system.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/robot-board.html">
+        <div class="media stage cover"><img src="img/robot-board/batch-thumb.webp" alt="A batch of my robot control boards" loading="lazy"></div>
+        <div class="body">
+          <h3>Robot control board and remotes</h3>
+          <p>A 4-layer STM32G4 board that drives two DC motors at up to 100 W each, with radio, IMU and CAN, and handheld STM32G0 remotes to control it.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/teaching-stands.html">
+        <div class="media stage cover"><img src="img/teaching-stands/stand-thumb.webp" alt="A finished STM32 teaching stand" loading="lazy"></div>
+        <div class="body">
+          <h3>STM32 teaching stands</h3>
+          <p>Modular STM32G4 stands for teaching embedded programming at a university. I designed the PCBs, the case and the firmware, wrote a bare-metal C course from scratch, and assembled all&nbsp;30.</p>
+        </div>
+      </a>
+      <a class="card" href="projects/goodn8.html">
+        <div class="media stage cover"><img src="img/goodn8/control-board-thumb.webp" alt="The second version of the new controller for the Goodn8 bed" loading="lazy"></div>
+        <div class="body">
+          <h3>Goodn8 medical bed controller</h3>
+          <p>Two versions of a new STM32G4 controller for a medical back-pain bed, and a rewrite of the firmware of its off-the-shelf controller for medical trials, which the bed passed.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">How I work</p>
+      <ul>
+        <li>Remote, from Warsaw (CET)</li>
+        <li>Hourly up to 40 hours a week, or fixed-price with milestones</li>
+        <li>Invoiced through my Polish company (EU B2B)</li>
+        <li>Comfortable working under NDA</li>
+        <li>Happy to work inside your existing codebase and framework</li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Background</p>
+      <ul>
+        <li>BSc in control systems design, BSUIR</li>
+        <li>PhD studies in robotics, not completed</li>
+        <li>English (C1) and Russian (native)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <img class="portrait" src="img/me.webp" alt="Andrei Dounar" width="320" height="320" loading="lazy">
+      <div class="contact-text">
+        <h2>Have hardware to build?</h2>
+        <p>I'm Andrei, an electronics, embedded and control systems engineer in Warsaw. Tell me what you're building and where you need help.</p>
+        <p><a href="mailto:contact.andrei.dounar@gmail.com">contact.andrei.dounar@gmail.com</a></p>
+      </div>
+      <div class="actions flush">
+        <a class="btn primary" href="mailto:contact.andrei.dounar@gmail.com">Email me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Andrei Dounar</div>
+</footer>
+
+<script src="js/viewer3d.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

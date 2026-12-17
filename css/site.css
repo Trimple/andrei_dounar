@@ -1,0 +1,484 @@
+/* Andrei Dounar — portfolio. One stylesheet for every page; follows the system light/dark setting. */
+
+:root {
+  --bg: #f6f6f3;
+  --fg: #16181d;
+  --muted: #5a606a;
+  --line: #e2e1db;
+  --card: #ffffff;
+  --accent: #b4561c;
+  --accent-ink: #ffffff;
+  --ok: #2a9d5c;
+  --stage: radial-gradient(120% 95% at 50% 38%, #ffffff 0%, #eeede8 62%, #e3e2dc 100%);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 28px rgba(0, 0, 0, .06);
+  --radius: 14px;
+  --wrap: 1120px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1114;
+    --fg: #e8e9eb;
+    --muted: #9ba2ac;
+    --line: #262a31;
+    --card: #15181d;
+    --accent: #f0974d;
+    --accent-ink: #1b1309;
+    --ok: #3cc47a;
+    --stage: radial-gradient(120% 95% at 50% 38%, #4b525d 0%, #2b3038 60%, #1d2127 100%);
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+img, video { display: block; max-width: 100%; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Header ---------- */
+
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px; flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+.site-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.site-nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.site-nav a:hover { color: var(--fg); }
+
+/* ---------- Type ---------- */
+
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: clamp(2.3rem, 4.6vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 8px; }
+h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 10px;
+}
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 46ch; margin: 18px 0 0; }
+.section-intro { color: var(--muted); max-width: 60ch; margin: 0 0 32px; }
+.muted { color: var(--muted); }
+
+section { padding: 72px 0 0; }
+section:last-of-type { padding-bottom: 24px; }
+
+/* ---------- Buttons and pills ---------- */
+
+.status {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 24px;
+  padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.9rem; color: var(--muted); background: var(--card);
+}
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn {
+  display: inline-block; padding: 11px 20px; border-radius: 9px; font-weight: 600;
+  text-decoration: none; color: var(--fg); border: 1px solid var(--line); background: var(--card);
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.06); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tags li {
+  font-size: 0.78rem; color: var(--muted); border: 1px solid var(--line);
+  border-radius: 6px; padding: 2px 8px; background: var(--bg);
+}
+
+/* ---------- Image stage: renders sit on a soft backdrop so black boards read in both themes ---------- */
+
+.stage {
+  background: var(--stage);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.stage img { width: 100%; height: 100%; object-fit: contain; }
+.stage.pad img { padding: 6%; }
+.stage.cover img, .stage video { object-fit: cover; padding: 0; width: 100%; height: 100%; }
+
+.media > .slot, .frame > .slot, .project-hero > .slot { width: 100%; height: 100%; }
+.frame > .slot { border: 0; }
+
+.slot {
+  border: 1.5px dashed var(--line); border-radius: inherit; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 16px; font-size: 0.88rem; background: repeating-linear-gradient(
+    -45deg, transparent 0 12px, color-mix(in srgb, var(--line) 35%, transparent) 12px 13px);
+}
+
+/* ---------- 3D viewer (js/viewer3d.js): a static render until the model loads ---------- */
+
+.viewer3d { position: relative; }
+.viewer3d > img { transition: opacity .35s ease; }
+.viewer3d model-viewer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  background: transparent; --poster-color: transparent; opacity: 0; transition: opacity .45s ease;
+}
+.viewer3d[data-state="ready"] model-viewer { opacity: 1; }
+.viewer3d[data-state="ready"] > img { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.viewer3d-button {
+  position: absolute; right: 14px; bottom: 14px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--fg); font: 600 0.9rem/1 system-ui, sans-serif; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.viewer3d-button:hover { border-color: var(--muted); }
+.viewer3d-button::before { content: "⟳"; color: var(--accent); font-size: 1.05rem; }
+.viewer3d[data-state="ready"] .viewer3d-button { display: none; }
+.viewer3d-hint, .media-note { font-size: 0.86rem; color: var(--muted); margin: 10px 0 0; }
+
+/* ---------- Hero ---------- */
+
+.hero { padding-top: 64px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+.hero-media { aspect-ratio: 4 / 3; border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* Photo, name and role at the top of the hero */
+.byline { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.byline img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+.byline strong { display: block; font-size: 1.05rem; line-height: 1.3; }
+.byline .eyebrow { display: block; margin: 3px 0 0; }
+
+/* The motor controller beside the hero text: 3D board, its key specs, a link to the project */
+.hero-tags { margin-top: 16px; }
+.hero-side .btn { margin-top: 14px; }
+
+/* ---------- Project cards ---------- */
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.card {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease;
+}
+a.card:hover { transform: translateY(-2px); border-color: var(--muted); }
+.card .media { aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); }
+.card .media .slot { width: 100%; height: 100%; border: 0; }
+.card .body { padding: 20px 22px 22px; }
+.card .body p { margin: 8px 0 0; color: var(--muted); }
+.card .more { margin-top: 14px; font-weight: 600; color: var(--accent); font-size: 0.95rem; }
+
+.card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; }
+.card.featured .media { aspect-ratio: auto; min-height: 340px; border-bottom: 0; border-right: 1px solid var(--line); }
+.card.featured .body { padding: 32px; align-self: center; }
+.card.featured h3 { font-size: 1.5rem; }
+.card.featured.reverse { grid-template-columns: 1fr 1.35fr; }
+.card.featured.reverse .media { order: 2; border-right: 0; border-left: 1px solid var(--line); }
+
+.card.wide { grid-column: 1 / -1; }
+.card.wide .body { padding: 26px 32px 28px; }
+.card.wide .body p { max-width: 72ch; }
+
+.subhead { margin: 56px 0 20px; }
+h2.spaced { margin-bottom: 24px; }
+.actions.flush { margin-top: 0; }
+
+.cards.small { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cards.small .body { padding: 16px 18px 18px; }
+.cards.small h3 { font-size: 1.05rem; }
+.cards.small .body p { font-size: 0.93rem; }
+
+/* ---------- NDA client work ---------- */
+
+.nda-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.nda {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+  padding: 26px 26px 24px; box-shadow: var(--shadow);
+}
+.nda .label {
+  display: inline-block; font-size: 0.75rem; font-weight: 600; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; margin-bottom: 14px;
+}
+.nda p { margin: 8px 0 0; color: var(--muted); }
+
+/* ---------- Lab and manufacturing ---------- */
+
+.lab { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.lab-gallery { margin-top: 12px; }
+.lab h3 { margin: 0 0 8px; }
+.lab ul { padding-left: 1.1em; margin: 10px 0 26px; }
+.lab li { margin-bottom: 6px; }
+
+/* ---------- Experience, skills, about ---------- */
+
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 22px 24px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+}
+.timeline strong { display: block; }
+.timeline span { color: var(--muted); }
+.timeline .when { display: block; color: var(--accent); font-size: 0.84rem; font-weight: 600; margin: 1px 0 3px; }
+.fineprint { font-size: 0.88rem; color: var(--muted); margin: 6px 0 0; }
+
+.skills { display: grid; grid-template-columns: 190px 1fr; gap: 10px 28px; margin: 0; }
+.skills dt { color: var(--muted); }
+.skills dd { margin: 0; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.two ul { padding-left: 1.1em; margin: 0; }
+.two li { margin-bottom: 8px; }
+
+.contact {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+  padding: 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.contact p { margin: 6px 0 0; color: var(--muted); }
+.contact .portrait { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; flex: none; }
+.contact-text { flex: 1 1 320px; }
+
+.site-footer { border-top: 1px solid var(--line); margin-top: 72px; }
+.site-footer .wrap { padding-top: 22px; padding-bottom: 40px; font-size: 0.9rem; color: var(--muted); }
+
+/* ---------- Project pages ---------- */
+
+.crumbs { padding-top: 32px; font-size: 0.95rem; }
+.crumbs a { text-decoration: none; }
+.project-head { padding-top: 18px; }
+.project-head .lead { max-width: none; }
+main:has(.project-head) .section-intro { max-width: none; }
+.project-hero { margin-top: 32px; aspect-ratio: 16 / 9; border-radius: var(--radius); box-shadow: var(--shadow); }
+
+.facts {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: 0;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden;
+}
+.facts div { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.facts div:nth-child(odd) { border-right: 1px solid var(--line); }
+.facts div:nth-last-child(-n+2) { border-bottom: 0; }
+.facts dt { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.facts dd { margin: 2px 0 0; }
+
+.prose { max-width: 70ch; }
+.prose p, .prose ul { margin: 0 0 16px; }
+.prose li { margin-bottom: 8px; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.gallery figure { margin: 0; }
+.gallery .frame { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.gallery a { display: block; height: 100%; }
+.gallery a:hover img { transform: scale(1.02); }
+.gallery img { transition: transform .2s ease; }
+.gallery figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.gallery .wide { grid-column: span 2; }
+.gallery.two-up { grid-template-columns: repeat(2, 1fr); }
+/* One wide figure, such as a plot shown at its own proportions */
+.gallery.single { grid-template-columns: 1fr; margin-top: 32px; }
+.gallery.single.narrow { max-width: 860px; margin-top: 0; }
+
+/* Block diagrams drawn as inline SVG, on a white sheet in both themes; they scroll sideways on phones */
+.diagram-figure { margin: 32px 0 0; }
+.diagram-figure figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
+.diagram { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.diagram text { font-size: 14px; fill: #222; }
+.diagram .lbl { font-size: 12px; fill: #555; }
+.diagram .sign { font-size: 15px; fill: #333; }
+.diagram .blk { fill: #eef4fb; stroke: #3b6ea5; stroke-width: 1.5; }
+.diagram .plant { fill: #f2f2f2; stroke: #777; stroke-width: 1.5; }
+.diagram .sum { fill: #fff; stroke: #333; stroke-width: 1.6; }
+.diagram .sig { fill: none; stroke: #333; stroke-width: 1.6; }
+.diagram .fb { fill: none; stroke: #2a8c82; stroke-width: 1.6; }
+.diagram .pwr { fill: none; stroke: #9a9a9a; stroke-width: 6; }
+.gallery .frame.plot { aspect-ratio: auto; background: #fff; }
+.gallery .frame.plot img { width: 100%; height: auto; }
+.gallery .wide .frame { aspect-ratio: auto; height: calc(100% - 0px); min-height: 100%; }
+
+.note {
+  border-left: 3px solid var(--accent); padding: 10px 16px; background: var(--card);
+  border-radius: 0 8px 8px 0; color: var(--muted); font-size: 0.95rem;
+}
+
+/* ---------- Lightbox (js/gallery.js) ---------- */
+
+/* Full-screen viewer: every photo is scaled to fill the screen, whatever its own size. */
+dialog.lightbox {
+  border: 0; padding: 0; background: transparent; overflow: hidden;
+  width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
+}
+dialog.lightbox::backdrop { background: rgba(8, 9, 11, .94); }
+.lightbox figure {
+  margin: 0; height: 100%; padding: 28px 84px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.lightbox img, .lightbox video {
+  width: 100%; height: 100%; min-height: 0; max-width: none; object-fit: contain; border-radius: 10px;
+  background: radial-gradient(120% 95% at 50% 40%, #4b525d 0%, #2b3038 60%, #1d2127 100%);
+}
+.lightbox video { background: #000; }
+.lightbox [hidden] { display: none; }
+/* Videos in galleries open full screen like photos */
+.gallery a video { cursor: zoom-in; }
+.lightbox figcaption { color: #d5d8dd; text-align: center; font-size: 0.95rem; max-width: 80ch; flex: none; }
+.lightbox button {
+  position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%;
+  border: 0; background: rgba(255, 255, 255, .12); color: #fff; font-size: 28px; line-height: 1; cursor: pointer;
+}
+.lightbox button:hover { background: rgba(255, 255, 255, .22); }
+.lightbox .lb-prev { left: 18px; }
+.lightbox .lb-next { right: 18px; }
+.lightbox .lb-close { top: 34px; right: 18px; transform: none; font-size: 26px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 920px) {
+  .cards.small { grid-template-columns: repeat(2, 1fr); }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  section { padding-top: 56px; }
+  .hero { padding-top: 36px; }
+  .hero .wrap, .lab, .two, .nda-grid, .cards, .cards.small { grid-template-columns: 1fr; }
+  .card.featured { grid-template-columns: 1fr; }
+  .card.featured .media { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+  .card.featured .body { padding: 22px; }
+  .card.featured.reverse { grid-template-columns: 1fr; }
+  .card.featured.reverse .media { order: 0; border-left: 0; }
+  .skills { grid-template-columns: 1fr; }
+  .skills dt { margin-top: 10px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts div:nth-child(odd) { border-right: 0; }
+  .facts div:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .gallery, .gallery.two-up { grid-template-columns: 1fr; }
+  .gallery .wide { grid-column: auto; }
+  .lightbox figure { padding: 64px 12px 84px; }
+  .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 18px; transform: none; }
+  .contact { padding: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------- Print: the front page as a two-page PDF, for application forms that want a file ---------- */
+
+.print-only { display: none; }
+
+@page { size: A4; margin: 12mm 13mm; }
+
+@media print {
+  :root {
+    --bg: #fff; --card: #fff; --fg: #000; --muted: #3d4148; --line: #d6d6d6;
+    --shadow: none; --accent: #8a3f12; --stage: #fff;
+  }
+  body { font-size: 9.3pt; line-height: 1.4; }
+  /* A little side padding: timeline dots and list bullets sit just left of the text and would be clipped at 0 */
+  .wrap { max-width: none; padding: 0 5pt; }
+  section { padding-top: 6pt; }
+  section:last-of-type { padding-bottom: 0; }
+  h1 { font-size: 19pt; }
+  h2 { font-size: 13.5pt; margin-bottom: 4pt; }
+  h2.spaced { margin-bottom: 7pt; }
+  h3 { font-size: 10.5pt; }
+  h2, h3 { break-after: avoid; }
+  .eyebrow { font-size: 7.5pt; margin-bottom: 3pt; break-after: avoid; }
+  .lead { font-size: 9.8pt; margin-top: 5pt; max-width: none; }
+  .section-intro { margin-bottom: 7pt; max-width: none; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Screen-only parts: navigation, buttons, photos, video, the 3D viewer */
+  .site-nav, .actions, .card .more, .no-print, video, model-viewer, .viewer3d-button, .viewer3d-hint,
+  .card .media, .lab .media, .site-footer { display: none !important; }
+  .print-only { display: block !important; }
+
+  /* The document opens with the person: photo, name, role and email. No site header, no board render. */
+  .site-header, .hero-side { display: none !important; }
+  .hero { padding-top: 0; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 0; }
+  .byline { gap: 12pt; margin-bottom: 10pt; padding-bottom: 8pt; border-bottom: 1px solid var(--line); }
+  .byline img { width: 58pt; height: 58pt; }
+  .byline strong { font-size: 19pt; line-height: 1.15; }
+  .byline .eyebrow { font-size: 8pt; margin: 2pt 0 0; }
+  .byline .print-contact { margin: 3pt 0 0; font-size: 9pt; color: var(--muted); }
+  .hero h1 { font-size: 15pt; }
+  .status { margin-top: 6pt; font-size: 8.5pt; padding: 2pt 8pt; }
+
+  /* Order for a CV: who, summary, skills, experience on page 1; projects with photos and the rest after */
+  main { display: grid; grid-template-columns: 100%; }
+  main > .hero { order: 1; }
+  main > #experience { order: 2; }
+  main > #work { order: 3; }
+  main > #lab { order: 4; }
+  main > #earlier { order: 5; }
+  main > #about { order: 6; }
+  #experience .two > div:last-child { order: -1; }
+  .screen-only { display: none !important; }
+
+  /* Project cards: side by side, each with one photo, because a claim without a picture is just text */
+  .cards { grid-template-columns: 1fr 1fr !important; gap: 8pt; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .card.featured, .card.wide { grid-column: auto; display: flex; flex-direction: column; }
+  #work .card .media {
+    display: flex !important; order: 0 !important; height: 175pt; min-height: 0; aspect-ratio: auto;
+    border: 0 !important; border-bottom: 1px solid var(--line) !important;
+  }
+  #work .card .media img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; padding: 0; }
+  /* The lab heading says it already; the debug protocol has its own project card */
+  #lab .section-intro, #work .section-intro { display: none; }
+  /* Earlier projects stay on the website only: on a CV they add little */
+  main > #earlier { display: none !important; }
+  #lab .lab { margin-top: 5pt; }
+  #work .card.reverse .media img { object-fit: contain; padding: 4pt; }
+  .card .body, .card.featured .body, .card.wide .body { padding: 7pt 9pt; }
+  .card.featured h3 { font-size: 10.5pt; }
+  .card .body p { margin-top: 3pt; }
+  .tags { margin-top: 5pt; gap: 3pt; }
+  .tags li { font-size: 7pt; padding: 0 5pt; }
+
+  /* Experience: a full-width timeline with skills below it as label/value rows; how I work beside background */
+  .two { grid-template-columns: 1.25fr 1fr !important; gap: 18pt; }
+  #experience .two { grid-template-columns: 1fr !important; gap: 10pt; }
+  #experience .two > div:last-child { break-inside: avoid; }
+  .two ul, .lab ul { padding-left: 1.3em; }
+  .two li { margin-bottom: 2pt; }
+  .timeline li { padding: 0 0 5pt 14pt; break-inside: avoid; }
+  .timeline li::before { width: 8px; height: 8px; left: -5px; top: 5px; }
+  /* Name and dates share a line; the description goes below */
+  .timeline strong { display: inline; }
+  .timeline .when { display: inline; font-size: 8pt; margin: 0 0 0 6pt; }
+  .timeline li > span:last-child { display: block; }
+  .skills { grid-template-columns: 82pt 1fr !important; gap: 2pt 12pt; }
+  .skills dt { margin-top: 0; font-weight: 600; color: var(--fg); }
+  .skills dd { color: var(--muted); }
+
+  /* Lab and manufacturing: two lists side by side */
+  .lab { grid-template-columns: 1fr 1fr !important; gap: 0 18pt; }
+  /* Two lab photos back up the equipment list; the video can't print */
+  .lab-gallery { grid-template-columns: 1fr 1fr !important; gap: 8pt; margin-top: 6pt; break-inside: avoid; }
+  .lab-gallery figure:has(video) { display: none; }
+  .lab-gallery .frame { aspect-ratio: auto; height: 125pt; }
+  .lab-gallery .frame a { width: 100%; }
+  .lab-gallery .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .lab-gallery figcaption { margin-top: 3pt; font-size: 8pt; }
+  .lab ul { margin: 3pt 0 0; }
+  .lab li { margin-bottom: 0; }
+
+  /* Earlier projects: three columns of text */
+  .cards.small { grid-template-columns: repeat(3, 1fr) !important; gap: 5pt; }
+  .cards.small .body { padding: 4pt 7pt; }
+  .cards.small h3 { font-size: 9.3pt; }
+  .cards.small .body p { font-size: 8pt; margin-top: 2pt; }
+
+  /* The closing contact box repeats the photo and email from the top, so it stays on screen only */
+  #contact { display: none !important; }
+}
