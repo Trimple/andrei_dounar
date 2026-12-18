@@ -191,6 +191,8 @@ h2.spaced { margin-bottom: 24px; }
 .actions.flush { margin-top: 0; }
 
 .cards.small { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.card .eyebrow { margin: 0 0 6px; }
+.subgroup { margin-top: 24px; }
 .cards.small .body { padding: 16px 18px 18px; }
 .cards.small h3 { font-size: 1.05rem; }
 .cards.small .body p { font-size: 0.93rem; }
@@ -405,7 +407,7 @@ dialog.lightbox::backdrop { background: rgba(8, 9, 11, .94); }
   .site-header, .hero-side { display: none !important; }
   .hero { padding-top: 0; }
   .hero .wrap { grid-template-columns: 1fr; gap: 0; }
-  .byline { gap: 12pt; margin-bottom: 10pt; padding-bottom: 8pt; border-bottom: 1px solid var(--line); }
+  .byline { gap: 12pt; margin-bottom: 8pt; padding-bottom: 6pt; border-bottom: 1px solid var(--line); }
   .byline img { width: 58pt; height: 58pt; }
   .byline strong { font-size: 19pt; line-height: 1.15; }
   .byline .eyebrow { font-size: 8pt; margin: 2pt 0 0; }
@@ -419,7 +421,6 @@ dialog.lightbox::backdrop { background: rgba(8, 9, 11, .94); }
   main > #experience { order: 2; }
   main > #work { order: 3; }
   main > #lab { order: 4; }
-  main > #earlier { order: 5; }
   main > #about { order: 6; }
   #experience .two > div:last-child { order: -1; }
   .screen-only { display: none !important; }
@@ -435,8 +436,10 @@ dialog.lightbox::backdrop { background: rgba(8, 9, 11, .94); }
   #work .card .media img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; padding: 0; }
   /* The lab heading says it already; the debug protocol has its own project card */
   #lab .section-intro, #work .section-intro { display: none; }
-  /* Earlier projects stay on the website only: on a CV they add little */
-  main > #earlier { display: none !important; }
+  /* The small project cards stay on the website only: on a CV they add little */
+  #work #earlier { display: none !important; }
+  /* In print only the two own projects remain, so the section label says so and the card labels go */
+  #work .card .eyebrow { display: none !important; }
   #lab .lab { margin-top: 5pt; }
   #work .card.reverse .media img { object-fit: contain; padding: 4pt; }
   .card .body, .card.featured .body, .card.wide .body { padding: 7pt 9pt; }
@@ -447,11 +450,11 @@ dialog.lightbox::backdrop { background: rgba(8, 9, 11, .94); }
 
   /* Experience: a full-width timeline with skills below it as label/value rows; how I work beside background */
   .two { grid-template-columns: 1.25fr 1fr !important; gap: 18pt; }
-  #experience .two { grid-template-columns: 1fr !important; gap: 10pt; }
+  #experience .two { grid-template-columns: 1fr !important; gap: 8pt; }
   #experience .two > div:last-child { break-inside: avoid; }
   .two ul, .lab ul { padding-left: 1.3em; }
   .two li { margin-bottom: 2pt; }
-  .timeline li { padding: 0 0 5pt 14pt; break-inside: avoid; }
+  .timeline li { padding: 0 0 3.5pt 14pt; break-inside: avoid; }
   .timeline li::before { width: 8px; height: 8px; left: -5px; top: 5px; }
   /* Name and dates share a line; the description goes below */
   .timeline strong { display: inline; }

@@ -60,7 +60,7 @@
       <p class="eyebrow">Experience</p>
       <h2 class="spaced">About 10 years in engineering</h2>
       <ol class="timeline">
-        <li><strong>Supercapacitor spot welder</strong><span class="when">Freelance, client under NDA · May – Dec 2026</span><span>Firmware and control systems for a spot welder powered by a supercapacitor bank: cascaded control of the buck converter that charges the bank within supply-current, charge-current and voltage limits, control of the weld pulse, an LVGL user interface and a custom IAP bootloader. I also reworked and optimised its electronics. A few dozen units were built. <a class="no-print" href="projects/charge-control.html">How the charge control works →</a></span></li>
+        <li><strong>Supercapacitor spot welder</strong><span class="when">Freelance, client under NDA · May – Dec 2026</span><span>Firmware and control systems for a spot welder powered by a supercapacitor bank: cascaded control of the buck converter that charges the bank within supply-current, charge-current and voltage limits, control of the weld pulse, an LVGL user interface and a custom IAP bootloader with firmware encryption. I also reworked and optimised its electronics. A few dozen units were built. <a class="no-print" href="projects/charge-control.html">How the charge control works →</a></span></li>
         <li><strong>Direct-drive sim racing wheelbases</strong><span class="when">Freelance, client under NDA · Jul 2023 – Feb 2026</span><span>Power electronics and firmware for a sim racing company's direct-drive wheelbases, including the FOC current control with feedforward that produces the force feedback. The wheelbases passed EMC testing and CE certification and went into production in the thousands.</span></li>
         <li><strong>Softarex</strong><span class="when">Robotics engineer, full-time · Oct 2022 – Jul 2023</span><span>Mechanical design and robot software, plus embedded and electrical work.</span></li>
         <li><strong>BSUIR</strong><span class="when">R&amp;D engineer, full-time · Sep 2019 – Sep 2022</span><span>Engineering projects for the university and my own research, with my own lab and a small team: <a href="projects/teaching-stands.html">teaching stands</a>, <a href="projects/balancing-robot.html">robots</a> and <a href="projects/robot-board.html">motor-control boards</a>.</span></li>
@@ -73,7 +73,7 @@
       <p class="eyebrow">Skills</p>
       <h2 class="spaced">What I work with</h2>
       <dl class="skills">
-        <dt>Embedded</dt><dd>STM32 (G4, G5, G0, F4, C5, H5), ESP32, embedded C and C++, bare metal with CMSIS, STM32 HAL, FreeRTOS, task scheduling without an RTOS, IAP bootloaders, LVGL, optimisation and profiling</dd>
+        <dt>Embedded</dt><dd>STM32 (G4, G5, G0, F4, C5, H5), ESP32, embedded C following MISRA C guidelines, C++, bare metal with CMSIS, STM32 HAL, FreeRTOS, task scheduling without an RTOS, IAP bootloaders with firmware encryption, LVGL, optimisation and profiling</dd>
         <dt>Peripherals</dt><dd>SPI, I2C, UART, CAN and CAN FD, USB (TinyUSB), I2S, DMA, ADC, timers and PWM, flash, watchdog</dd>
         <dt>Electronics</dt><dd>Schematics and multilayer PCB layout in KiCad and Fusion 360 Electronics, component libraries, digital design (MCUs, memory, interfaces), power stages, gate drivers and current sensing, LTspice simulation</dd>
         <dt>Motor control</dt><dd>FOC for PMSM motors written from scratch, without vendor motor-control libraries; encoders; current, speed and position loops; feedforward and gravity compensation; stepper and DC drives</dd>
@@ -88,7 +88,7 @@
 
 <section id="work">
   <div class="wrap">
-    <p class="eyebrow">Own projects</p>
+    <p class="eyebrow"><span class="screen-only">Projects</span><span class="print-only">Own projects</span></p>
     <h2 class="spaced">What I've built</h2>
 
     <div class="cards">
@@ -97,6 +97,7 @@
           <img src="img/pmsm/rig-card.webp" alt="The assembled controller board on its test rig beside the motor" loading="lazy">
         </div>
         <div class="body">
+          <p class="eyebrow">Own project</p>
           <h3>PMSM motor controller with FOC written from scratch</h3>
           <p>I designed this 4-layer, 48 V motor controller, rated for 500 W continuous, and its magnetic encoder board in KiCad. The field-oriented control is my own code, from the current loop up to position control, with no vendor libraries.</p>
           <ul class="tags"><li>KiCad</li><li>STM32G4</li><li>FOC</li><li>48 V</li><li>500 W continuous</li><li>Bare-metal C</li></ul>
@@ -109,12 +110,46 @@
           <img src="img/debug/charge-top-thumb.webp" alt="Plot of data streamed with the protocol during a full charge of a supercapacitor bank: bank voltage and target, supply voltage, charge and supply currents" loading="lazy">
         </div>
         <div class="body">
+          <p class="eyebrow">Own project</p>
           <h3>Embedded debug protocol</h3>
           <p>A lightweight, hardware-independent protocol for watching and tuning firmware while it runs: live data streaming, logging around a trigger, and parameters and commands you can change at runtime. I use it in all my projects, and a client licensed it.</p>
           <ul class="tags"><li>Real-time</li><li>C</li><li>Python</li><li>UART</li><li>Protocol design</li></ul>
           <p class="more">How it works →</p>
         </div>
       </a>
+    </div>
+
+    <div class="subgroup" id="earlier">
+      <div class="cards small">
+        <a class="card" href="projects/balancing-robot.html">
+          <div class="media stage cover"><img src="img/balancing-robot/balancing-thumb.webp" alt="The balancing robot standing on one pair of wheels" loading="lazy"></div>
+          <div class="body">
+            <h3>Bidirectional balancing robot</h3>
+            <p>Balances on either axis, drives like a car, and climbs a wall to switch modes. I designed all of it myself: mechanics, electronics, firmware and control system.</p>
+          </div>
+        </a>
+        <a class="card" href="projects/robot-board.html">
+          <div class="media stage cover"><img src="img/robot-board/batch-thumb.webp" alt="A batch of my robot control boards" loading="lazy"></div>
+          <div class="body">
+            <h3>Robot control board and remotes</h3>
+            <p>A 4-layer STM32G4 board that drives two DC motors at up to 100 W each, with radio, IMU and CAN, and handheld STM32G0 remotes to control it.</p>
+          </div>
+        </a>
+        <a class="card" href="projects/teaching-stands.html">
+          <div class="media stage cover"><img src="img/teaching-stands/stand-thumb.webp" alt="A finished STM32 teaching stand" loading="lazy"></div>
+          <div class="body">
+            <h3>STM32 teaching stands</h3>
+            <p>Modular STM32G4 stands for teaching embedded programming at a university. I designed the PCBs, the case and the firmware, wrote a bare-metal C course from scratch, and assembled all&nbsp;30.</p>
+          </div>
+        </a>
+        <a class="card" href="projects/goodn8.html">
+          <div class="media stage cover"><img src="img/goodn8/control-board-thumb.webp" alt="The second version of the new controller for the Goodn8 bed" loading="lazy"></div>
+          <div class="body">
+            <h3>Goodn8 medical bed controller</h3>
+            <p>Two versions of a new STM32G4 controller for a medical back-pain bed, and a rewrite of the firmware of its off-the-shelf controller for medical trials, which the bed passed.</p>
+          </div>
+        </a>
+      </div>
     </div>
 
   </div>
@@ -160,44 +195,6 @@
         <div class="frame stage cover"><a href="img/lab/lab-tour-hd.mp4"><video src="img/lab/lab-tour.mp4" poster="img/lab/lab-tour-poster.webp" autoplay muted loop playsinline aria-label="The soldering desk with soldering and hot-air stations and a fume extractor, then the ESD bench with an oscilloscope, a multimeter and a supply"></video></a></div>
         <figcaption>The soldering desk and the ESD bench.</figcaption>
       </figure>
-    </div>
-  </div>
-</section>
-
-<section id="earlier">
-  <div class="wrap">
-    <p class="eyebrow">Earlier work</p>
-    <h2>Earlier projects</h2>
-    <p class="section-intro">Projects from my three years as an R&amp;D engineer at BSUIR, and freelance work for DaThera.</p>
-    <div class="cards small">
-      <a class="card" href="projects/balancing-robot.html">
-        <div class="media stage cover"><img src="img/balancing-robot/balancing-thumb.webp" alt="The balancing robot standing on one pair of wheels" loading="lazy"></div>
-        <div class="body">
-          <h3>Bidirectional balancing robot</h3>
-          <p>Balances on either axis, drives like a car, and climbs a wall to switch modes. I designed all of it myself: mechanics, electronics, firmware and control system.</p>
-        </div>
-      </a>
-      <a class="card" href="projects/robot-board.html">
-        <div class="media stage cover"><img src="img/robot-board/batch-thumb.webp" alt="A batch of my robot control boards" loading="lazy"></div>
-        <div class="body">
-          <h3>Robot control board and remotes</h3>
-          <p>A 4-layer STM32G4 board that drives two DC motors at up to 100 W each, with radio, IMU and CAN, and handheld STM32G0 remotes to control it.</p>
-        </div>
-      </a>
-      <a class="card" href="projects/teaching-stands.html">
-        <div class="media stage cover"><img src="img/teaching-stands/stand-thumb.webp" alt="A finished STM32 teaching stand" loading="lazy"></div>
-        <div class="body">
-          <h3>STM32 teaching stands</h3>
-          <p>Modular STM32G4 stands for teaching embedded programming at a university. I designed the PCBs, the case and the firmware, wrote a bare-metal C course from scratch, and assembled all&nbsp;30.</p>
-        </div>
-      </a>
-      <a class="card" href="projects/goodn8.html">
-        <div class="media stage cover"><img src="img/goodn8/control-board-thumb.webp" alt="The second version of the new controller for the Goodn8 bed" loading="lazy"></div>
-        <div class="body">
-          <h3>Goodn8 medical bed controller</h3>
-          <p>Two versions of a new STM32G4 controller for a medical back-pain bed, and a rewrite of the firmware of its off-the-shelf controller for medical trials, which the bed passed.</p>
-        </div>
-      </a>
     </div>
   </div>
 </section>
