@@ -412,6 +412,8 @@ dialog.lightbox::backdrop { background: rgba(8, 9, 11, .94); }
   .byline strong { font-size: 19pt; line-height: 1.15; }
   .byline .eyebrow { font-size: 8pt; margin: 2pt 0 0; }
   .byline .print-contact { margin: 3pt 0 0; font-size: 9pt; color: var(--muted); }
+  /* The portfolio link matters most on the CV, so its label is highlighted in the site's orange */
+  .byline .print-contact .portfolio-label { color: #b4561c; font-weight: 600; }
   .hero h1 { font-size: 15pt; }
   .status { margin-top: 6pt; font-size: 8.5pt; padding: 2pt 8pt; }
 
